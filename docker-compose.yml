@@ -1,0 +1,29 @@
+version: '3'
+services:
+
+  apache:
+    build: 
+        dockerfile: DockerfileApache
+    image: php:8.3-apache
+    container_name: apache
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html/
+      - ./apache/smarty-project.conf:/etc/apache2/sites-available/000-default.conf
+
+  mysql:
+    image: mysql:latest
+    container_name: mysql
+    hostname: mysql
+    tty: true
+    ports:
+      - "5051:3306"
+    volumes:
+      - ./mysql/mysqldata:/var/lib/mysql:rw
+      - ./mysql/conf/my.cnf:/etc/mysql/my.cnf:rw
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      MYSQL_DATABASE: smarty_proj
+      MYSQL_ROOT_PASSWORD: mysql_root_password
+      SERVICE_NAME: mysql
